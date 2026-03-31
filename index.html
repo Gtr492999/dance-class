@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 分享預覽設定 (Open Graph) -->
+    <title>熱力舞蹈課 (小婕老師)</title>
+    <meta name="description" content="每週五晚上 20:00 在花花邦妮，跟著小婕老師釋放你的舞蹈靈魂！學費單堂僅需 NT$ 300。">
+    <meta property="og:title" content="熱力舞蹈課 (小婕老師)">
+    <meta property="og:description" content="每週五晚上 20:00 在花花邦妮，跟著小婕老師釋放你的舞蹈靈魂！學費單堂僅需 NT$ 300。">
+    <meta property="og:image" content="https://i.postimg.cc/wjW8dYdb/Snap_Insta_to_568143520_17854114215554921_7658606570195543166_n.jpg">
+    <meta property="og:type" content="website">
+
+    <!-- 外部資源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-pink-100 overflow-x-hidden">
+
+    <!-- 導覽列 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 h-16 flex items-center px-6">
+        <div class="max-w-4xl mx-auto w-full flex justify-between items-center">
+            <div class="flex items-center gap-2 text-pink-600 font-black text-xl italic uppercase tracking-tighter">
+                <i data-lucide="music" class="w-6 h-6"></i>
+                熱力舞蹈課
+            </div>
+            <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})" class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-pink-600 transition-all shadow-md">
+                預約席次
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero 區塊 -->
+    <section class="pt-32 pb-16 px-6 hero-gradient">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-xs font-bold tracking-widest uppercase">
+                    <i data-lucide="star" class="w-3 h-3 fill-current"></i> 正式招生中
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tighter italic uppercase leading-[0.9] text-slate-900">
+                    跟著<span class="text-pink-600">小婕老師</span><br>盡情舞動
+                </h1>
+                <p class="text-lg text-slate-500 max-w-lg leading-relaxed font-medium mx-auto md:mx-0">
+                    每週五晚上在 <span class="text-slate-900 font-bold underline decoration-pink-300">花花邦妮</span>，不分程度，讓我們隨著節奏擺動。
+                </p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-100">
+                        <i data-lucide="credit-card" class="text-amber-500 w-5 h-5"></i>
+                        <span class="font-bold text-sm text-slate-700">NT$ 300 / 堂</span>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-[350px] aspect-[3/4] relative group">
+                <div class="absolute -inset-4 bg-pink-500/10 rounded-[3rem] blur-2xl"></div>
+                <div class="relative h-full bg-slate-200 rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl">
+                    <img src="https://i.postimg.cc/wjW8dYdb/Snap_Insta_to_568143520_17854114215554921_7658606570195543166_n.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white text-2xl font-black">小婕老師 指導</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 資訊區 -->
+    <section class="py-20 bg-white px-6">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 text-center md:text-left">
+                <i data-lucide="clock" class="text-pink-600 w-8 h-8 mb-4 mx-auto md:mx-0"></i>
+                <h4 class="text-xs font-black uppercase text-slate-400 tracking-widest">上課時間</h4>
+                <p class="font-bold text-slate-900 text-xl">每週五晚上 20:00</p>
+            </div>
+            <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 md:col-span-2 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <i data-lucide="map-pin" class="text-indigo-600 w-8 h-8"></i>
+                        <div>
+                            <h4 class="text-xs font-black uppercase text-slate-400 tracking-widest">地點</h4>
+                            <p class="font-bold text-slate-900 text-xl">花花邦妮 (POPO BUNNY)</p>
+                        </div>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=花花邦妮 台北市大同區重慶北路三段203-6號" target="_blank" class="bg-slate-900 text-white px-6 py-3 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-700 transition-all">
+                        <i data-lucide="navigation" class="w-4 h-4"></i> 開啟導航
+                    </a>
+                </div>
+                <p class="text-slate-500 font-medium text-sm">台北市大同區重慶北路三段203-6號</p>
+                <div class="h-48 rounded-3xl overflow-hidden border border-slate-200">
+                    <img src="https://i.postimg.cc/Qd6GrZ3N/花花邦妮店門.jpg" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 報名區 -->
+    <section id="booking" class="py-24 px-6 text-center">
+        <div class="max-w-xl mx-auto bg-white p-12 rounded-[3.5rem] shadow-2xl border border-slate-100 space-y-8">
+            <h2 class="text-3xl font-black italic uppercase text-slate-900 underline decoration-pink-300 decoration-4 underline-offset-8">立刻預約課程</h2>
+            <p class="text-slate-500 font-medium italic leading-relaxed pt-4">
+                本課程適合所有程度的學員，請穿著舒適運動服飾並自備飲水。
+            </p>
+            <div id="booking-form">
+                <button onclick="submitBooking()" class="w-full py-5 bg-slate-900 text-white rounded-[2rem] text-xl font-black hover:bg-pink-600 transition-all shadow-xl active:scale-95">
+                    確認參加，點我預約
+                </button>
+            </div>
+            <div id="success-msg" class="hidden space-y-4 py-8 animate-bounce">
+                <i data-lucide="check-circle" class="text-emerald-500 w-12 h-12 mx-auto"></i>
+                <h3 class="text-2xl font-black">預約成功！</h3>
+                <p class="text-slate-500 font-medium">下週五 20:00 見！</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-slate-100">
+        <p class="text-[10px] font-black text-slate-300 uppercase tracking-[0.5em]">Popo Bunny Dance Studio</p>
+    </footer>
+
+    <script>
+        // 初始化圖標
+        lucide.createIcons();
+
+        function submitBooking() {
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
