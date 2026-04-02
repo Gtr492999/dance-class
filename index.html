@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
+    <!-- 分享預覽設定 (Open Graph) -->
     <title>熱力舞蹈課 (小婕老師)</title>
     <meta name="description" content="每週五晚上 20:00 在花花邦妮，跟著小婕老師釋放你的舞蹈靈魂！學費單堂僅需 NT$ 300。">
     <meta property="og:title" content="熱力舞蹈課 (小婕老師)">
@@ -11,73 +12,25 @@
     <meta property="og:image" content="https://i.postimg.cc/wjW8dYdb/Snap_Insta_to_568143520_17854114215554921_7658606570195543166_n.jpg">
     <meta property="og:type" content="website">
 
+    <!-- 外部資源 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <!-- Firebase SDK -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dance-class-v1';
-
-        window.submitBooking = async () => {
-            const btn = document.getElementById('submit-btn');
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const line = document.getElementById('line').value;
-
-            if (!name || !phone || !line) return;
-
-            btn.disabled = true;
-            btn.innerHTML = '<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i> 處理中...';
-            lucide.createIcons();
-
-            try {
-                // 1. 先登入 (規則 3)
-                await signInAnonymously(auth);
-                
-                // 2. 儲存資料 (規則 1: 嚴格路徑)
-                const registrationsRef = collection(db, 'artifacts', appId, 'public', 'data', 'registrations');
-                await addDoc(registrationsRef, {
-                    name,
-                    phone,
-                    line,
-                    timestamp: serverTimestamp()
-                });
-
-                // 3. 顯示成功
-                document.getElementById('booking-header').classList.add('hidden');
-                document.getElementById('booking-form').classList.add('hidden');
-                document.getElementById('success-msg').classList.remove('hidden');
-                document.getElementById('booking').scrollIntoView({behavior:'smooth'});
-            } catch (error) {
-                console.error("Error adding document: ", error);
-                alert("儲存失敗，請稍後再試。");
-                btn.disabled = false;
-                btn.innerHTML = '送出報名資料';
-            }
-            lucide.createIcons();
-        };
-    </script>
-
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
         body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
         .hero-gradient { background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 100%); }
+        .list-container::-webkit-scrollbar { width: 4px; }
+        .list-container::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 10px; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 selection:bg-pink-100 overflow-x-hidden">
 
+    <!-- 導覽列 -->
     <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 h-16 flex items-center px-6">
         <div class="max-w-4xl mx-auto w-full flex justify-between items-center">
             <div class="flex items-center gap-2 text-pink-600 font-black text-xl italic uppercase tracking-tighter">
-                <i data-lucide="music" class="w-6 h-6"></i> 熱力舞蹈課
+                <i data-lucide="music" class="w-6 h-6"></i>
+                熱力舞蹈課
             </div>
             <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})" class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-pink-600 transition-all shadow-md">
                 預約席次
@@ -85,6 +38,7 @@
         </div>
     </nav>
 
+    <!-- Hero 區塊 -->
     <section class="pt-32 pb-16 px-6 hero-gradient">
         <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div class="flex-1 space-y-6 text-center md:text-left">
@@ -95,13 +49,19 @@
                     跟著<span class="text-pink-600">小婕老師</span><br>盡情舞動
                 </h1>
                 <p class="text-lg text-slate-500 max-w-lg leading-relaxed font-medium mx-auto md:mx-0">
-                    每週五晚上在 <span class="text-slate-900 font-bold underline decoration-pink-300">花花邦妮</span>，釋放你的節奏靈魂。
+                    每週五晚上在 <span class="text-slate-900 font-bold underline decoration-pink-300">花花邦妮</span>，不分程度，讓我們隨著節奏擺動。
                 </p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-100">
+                        <i data-lucide="credit-card" class="text-amber-500 w-5 h-5"></i>
+                        <span class="font-bold text-sm text-slate-700">NT$ 300 / 堂</span>
+                    </div>
+                </div>
             </div>
             <div class="w-full md:w-[350px] aspect-[3/4] relative group">
                 <div class="absolute -inset-4 bg-pink-500/10 rounded-[3rem] blur-2xl"></div>
                 <div class="relative h-full bg-slate-200 rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl">
-                    <img src="https://i.postimg.cc/wjW8dYdb/Snap_Insta_to_568143520_17854114215554921_7658606570195543166_n.jpg" class="w-full h-full object-cover">
+                    <img src="https://i.postimg.cc/wjW8dYdb/Snap_Insta_to_568143520_17854114215554921_7658606570195543166_n.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     <div class="absolute bottom-6 left-6 text-white text-2xl font-black">小婕老師 指導</div>
                 </div>
@@ -109,49 +69,145 @@
         </div>
     </section>
 
-    <!-- 報名區 -->
-    <section id="booking" class="py-24 px-6 text-center bg-slate-50">
-        <div class="max-w-xl mx-auto bg-white p-8 md:p-12 rounded-[3.5rem] shadow-2xl border border-slate-100 space-y-8">
-            <div id="booking-header">
-                <h2 class="text-3xl font-black italic uppercase text-slate-900 underline decoration-pink-300 decoration-4 underline-offset-8">填寫報名資料</h2>
-                <p class="text-slate-500 font-medium italic leading-relaxed pt-6">填寫後資料會傳送給老師彙整。</p>
+    <!-- 資訊區 -->
+    <section class="py-20 bg-white px-6">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 text-center md:text-left">
+                <i data-lucide="clock" class="text-pink-600 w-8 h-8 mb-4 mx-auto md:mx-0"></i>
+                <h4 class="text-xs font-black uppercase text-slate-400 tracking-widest">上課時間</h4>
+                <p class="font-bold text-slate-900 text-xl">每週五晚上 20:00</p>
             </div>
-
-            <form id="booking-form" onsubmit="event.preventDefault(); submitBooking();" class="space-y-4 text-left">
-                <div>
-                    <label class="block text-sm font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">姓名</label>
-                    <input type="text" id="name" required placeholder="您的名字" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all">
+            <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 md:col-span-2 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <i data-lucide="map-pin" class="text-indigo-600 w-8 h-8"></i>
+                        <div>
+                            <h4 class="text-xs font-black uppercase text-slate-400 tracking-widest">地點</h4>
+                            <p class="font-bold text-slate-900 text-xl">花花邦妮 (POPO BUNNY)</p>
+                        </div>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=花花邦妮 台北市大同區重慶北路三段203-6號" target="_blank" class="bg-slate-900 text-white px-6 py-3 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-700 transition-all">
+                        <i data-lucide="navigation" class="w-4 h-4"></i> 開啟導航
+                    </a>
                 </div>
-                <div>
-                    <label class="block text-sm font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">電話</label>
-                    <input type="tel" id="phone" required placeholder="您的聯絡電話" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all">
+                <p class="text-slate-500 font-medium text-sm">台北市大同區重慶北路三段203-6號</p>
+                <div class="h-48 rounded-3xl overflow-hidden border border-slate-200">
+                    <img src="https://i.postimg.cc/Qd6GrZ3N/花花邦妮店門.jpg" class="w-full h-full object-cover">
                 </div>
-                <div>
-                    <label class="block text-sm font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Line ID</label>
-                    <input type="text" id="line" required placeholder="方便聯絡您的 Line ID" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all">
-                </div>
-                
-                <div class="pt-4">
-                    <button type="submit" id="submit-btn" class="w-full py-5 bg-slate-900 text-white rounded-[2rem] text-xl font-black hover:bg-pink-600 transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2">
-                        <i data-lucide="send" class="w-6 h-6"></i> 送出報名資料
-                    </button>
-                </div>
-            </form>
-
-            <div id="success-msg" class="hidden space-y-6 py-8 animate-in zoom-in duration-500">
-                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full mx-auto flex items-center justify-center">
-                    <i data-lucide="check-circle" class="w-10 h-10"></i>
-                </div>
-                <h3 class="text-2xl font-black text-slate-900">報名成功！</h3>
-                <p class="text-slate-500 font-medium">小婕老師已收到您的資料囉！</p>
             </div>
         </div>
     </section>
 
-    <footer class="py-12 text-center">
+    <!-- 報名區 -->
+    <section id="booking" class="py-24 px-6 text-center">
+        <div class="max-w-xl mx-auto bg-white p-12 rounded-[3.5rem] shadow-2xl border border-slate-100 space-y-8">
+            <h2 class="text-3xl font-black italic uppercase text-slate-900 underline decoration-pink-300 decoration-4 underline-offset-8">立刻預約課程</h2>
+            <p class="text-slate-500 font-medium italic leading-relaxed pt-4">
+                本課程適合所有程度的學員，請穿著舒適運動服飾並自備飲水。
+            </p>
+            <div id="booking-form">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2E6AqiZPujS-o5VH4OZ9ckGuVruBXb4UJY7piThPp7pEEzA/viewform?usp=dialog" target="_blank" class="w-full py-5 bg-slate-900 text-white rounded-[2rem] text-xl font-black hover:bg-pink-600 transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2">
+                    <i data-lucide="edit-3" class="w-6 h-6"></i> 確認參加，點我預約
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 報名名單顯示區 -->
+    <section class="pb-24 px-6">
+        <div class="max-w-xl mx-auto bg-slate-100/50 rounded-[3rem] p-8 border border-slate-200/50">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-pink-500 rounded-xl text-white">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-xl font-black italic uppercase tracking-tight text-slate-900">目前報名夥伴</h3>
+            </div>
+            
+            <div id="attendee-list" class="space-y-3 max-h-[400px] overflow-y-auto list-container pr-2">
+                <div class="py-10 text-center text-slate-400 italic">
+                    <i data-lucide="loader-2" class="w-6 h-6 animate-spin mx-auto mb-2 opacity-20"></i>
+                    正在同步最新名單...
+                </div>
+            </div>
+            
+            <p class="mt-6 text-[10px] text-center text-slate-400 font-bold tracking-[0.2em] uppercase">
+                名單每 5 分鐘自動更新
+            </p>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-slate-100">
         <p class="text-[10px] font-black text-slate-300 uppercase tracking-[0.5em]">Popo Bunny Dance Studio</p>
     </footer>
 
-    <script>lucide.createIcons();</script>
+    <script>
+        // 初始化圖標
+        lucide.createIcons();
+
+        // --- Google 表單資料同步邏輯 ---
+        // 請將下方網址替換成您從 Google 試算表「發佈到網路」獲得的 CSV 連結
+        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSGR4Y3z0cNnmqtxFjvhho10IphBe2qkxIRNxpDcd4feqcP26vn1wtSTix-9BwqoCH_hc_xEejTJy-5/pub?output=csv'; 
+
+        async function fetchAttendees() {
+            const listEl = document.getElementById('attendee-list');
+            
+            if (SHEET_CSV_URL === 'YOUR_CSV_URL_HERE') {
+                listEl.innerHTML = '<p class="text-slate-400 text-sm italic py-4">尚未設定 Google 表單同步連結</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(SHEET_CSV_URL);
+                const data = await response.text();
+                
+                // 解析 CSV (假設第一欄是時間戳記，第二欄是姓名)
+                const rows = data.split('\n').slice(1); // 跳過標題列
+                const attendees = rows
+                    .map(row => row.split(','))
+                    .filter(cols => cols.length >= 2 && cols[1].trim() !== '') // 確保有姓名
+                    .map(cols => ({
+                        time: cols[0].trim(),
+                        name: cols[1].trim()
+                    }))
+                    .reverse(); // 讓最新的報名在上面
+
+                if (attendees.length === 0) {
+                    listEl.innerHTML = '<p class="text-slate-400 text-sm italic py-4">目前還沒有人報名，快來當第一個吧！</p>';
+                } else {
+                    listEl.innerHTML = attendees.map(person => {
+                        const maskedName = maskName(person.name);
+                        return `
+                            <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 shadow-sm animate-in fade-in slide-in-from-bottom-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-pink-50 rounded-full flex items-center justify-center text-pink-500 font-black">
+                                        ${maskedName[0]}
+                                    </div>
+                                    <span class="font-bold text-slate-700 text-lg">${maskedName}</span>
+                                </div>
+                                <div class="text-[10px] font-black text-slate-300 bg-slate-50 px-3 py-1 rounded-full uppercase tracking-tighter">
+                                    Joined
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+                lucide.createIcons();
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                listEl.innerHTML = '<p class="text-red-400 text-sm italic py-4">資料同步失敗，請稍後再試</p>';
+            }
+        }
+
+        // 姓名去識別化邏輯 (如：蘇x擎)
+        function maskName(name) {
+            if (!name) return "";
+            if (name.length <= 1) return name;
+            if (name.length === 2) return name[0] + "x";
+            return name[0] + "x" + name[name.length - 1];
+        }
+
+        // 頁面載入後執行
+        window.onload = fetchAttendees;
+    </script>
 </body>
 </html>
